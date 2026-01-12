@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Project specific
+response/*
+!response/0001.json
+*.json
+!response/0001.json
+output.json
+test.pdf
+test.txt
+
+# Sample data (not committed)
+my_data/*
+!my_data/sample.png
+*.mp4
+*.pdf
+*.pptx
+*.jpg
+*.jpeg
+# Allow sample.png in my_data/
+*.png
+!my_data/sample.png
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Model caches (user-specific)
+.cache/
+~/.cache/unistruct/
+~/.cache/huggingface/
+.DS_Store
+**/.cache/

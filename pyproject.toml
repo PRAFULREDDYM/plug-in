@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unistruct"
+version = "0.1.0"
+description = "A lightweight CLI plugin for processing files (PDF/image/text/audio/video) with optional heavy capabilities"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Unistruct Contributors"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "typer>=0.9.0",
+    "pydantic>=2.0.0",
+    "psutil>=5.9.0",
+    "python-magic>=0.4.27",
+    "pypdf>=3.0.0",
+    "pillow>=10.0.0",
+    "opencv-python>=4.8.0",
+    "huggingface-hub>=0.20.0",
+    "python-pptx>=0.6.21",
+]
+
+[project.optional-dependencies]
+# ML dependencies (common ML libraries, no model weights)
+ml = ["torch>=2.1", "transformers>=4.35", "sentence-transformers>=2.2"]
+# Media embedding extras
+media = ["torch>=2.1", "sentence-transformers>=2.2"]
+media-heavy = ["torch>=2.1", "sentence-transformers>=2.2", "transformers>=4.35"]
+# Individual capability extras (for fine-grained control)
+ner = ["torch>=2.1", "transformers>=4.35"]
+embed = ["torch>=2.1", "transformers>=4.35", "sentence-transformers>=2.2"]
+ocr_plus = ["paddleocr>=2.7"]
+asr = ["faster-whisper>=1.0.0"]
+asr-heavy = ["openai-whisper>=20231117"]
+# All optional dependencies
+all = [
+    "torch>=2.1",
+    "transformers>=4.35",
+    "sentence-transformers>=2.2",
+    "paddleocr>=2.7",
+    "faster-whisper>=1.0.0",
+]
+test = ["pytest>=7.0.0"]
+
+[project.scripts]
+unistruct = "unistruct.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
