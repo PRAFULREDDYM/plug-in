@@ -76,3 +76,8 @@ Thumbs.db
 ~/.cache/huggingface/
 .DS_Store
 **/.cache/
+# HuggingFace / Transformers cache
+.hf/
+**/.hf/
+.cache/
+**/.cache/
