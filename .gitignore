@@ -71,6 +71,7 @@ Thumbs.db
 
 # Model caches (user-specific)
 .cache/
+.hf/
 ~/.cache/unistruct/
 ~/.cache/huggingface/
 .DS_Store
